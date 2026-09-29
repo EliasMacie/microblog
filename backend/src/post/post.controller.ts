@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Put, UseGuards } from '@nestjs/common';
 import { PostService } from './post.service';
 import { CreatePostDto } from './dto/create-post.dto';
 import { AuthGuard } from '../auth/auth.guard'
@@ -13,8 +13,14 @@ export class PostController {
         return this.postService.createPost(createPostDto);
     }
 
-    @Get()
-    async findAll() {
-        return this.postService.findAll()
+    @UseGuards(AuthGuard)
+    @Put('like/:post_id/:perfil_id')
+    async likePost(@Param() params:any){
+        return this.postService.likePost(params.post_id, params.perfil_id);
+    }
+
+    @Get('rec_auth/:perfil_id')
+    async findAll(@Param() params:any) {
+        return this.postService.findAll(params.perfil_id)
     }
 }

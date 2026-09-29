@@ -4,7 +4,7 @@ import { cabecalho } from '../../component/lib/cookie';
 export async function GetUserId(req: Request) {
     // const cab = await cabecalho(req);
     const cookieStore = await cookies()
-    console.log(cookieStore.get('access_token'))
+    // console.log(cookieStore.get('access_token'))
 
     const res = await fetch("http://localhost:4000/user/me", {
         method: 'GET',

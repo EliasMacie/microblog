@@ -26,7 +26,7 @@
 
 .input{
     display: block;
-    width: 285px;
+    width: 270px;
     height: 60px;
     border-right: 1px solid black;
     border-top: 1px solid black;
@@ -40,7 +40,7 @@
 
 .input:focus{
     display: block;
-    width: 285px;
+    width: 270px;
     height: 60px;
     border-right: 3px solid black;
     border-top: 3px solid black;
@@ -83,7 +83,7 @@
 
 .butaoLogin{
     display: block;
-    width: 340px;
+    width: 325px;
     height: 60px;
     border-radius: 30px;
     background-color: black;
@@ -93,7 +93,7 @@
 
 .ou{
     display: flex;
-    width: 340px;
+    width: 325px;
     gap: 5px;
 }
 
@@ -105,7 +105,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 340px;
+    width: 325px;
     height: 60px;
     border: 1px solid black;
     border-radius: 30px;

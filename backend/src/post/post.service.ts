@@ -33,10 +33,40 @@ export class PostService {
         return { sucesso, id };
     }
 
-    async findAll() {
-        const sql = `CALL post(?, NULL, NULL, NULL, NULL, @sucesso, @id)`;
+    async likePost(post_id: string, perfil_id: string) {
+        const sql = `CALL dar_like(?, ?, NULL, @sucesso)`;
+
+        const params = [
+            parseInt(perfil_id),
+            parseInt(post_id),
+        ];
+
+        await this.dataSource.query(sql, params);
+
+        const result = await this.dataSource.query(
+            'SELECT @sucesso as sucesso'
+        );
+
+        const { sucesso} = result[0];
+
+        if (!sucesso) {
+            return { sucesso: false, message: 'Erro ao criar post' };
+        }
+
+        return { sucesso};
+    }
+
+    async findAll(perfil_id: any) {
+        const id = parseInt(perfil_id);
+
+        if (isNaN(id)){
+            return {sucesso: false, message: 'ID de perfil inválido'};
+        }
+
+        const sql = `CALL post(?, NULL, ?, NULL, NULL, @sucesso, @id)`;
         const params = [
             'listar_feed_recomendados',
+            id,
         ]
         try {
             const result = await this.dataSource.query(sql, params);

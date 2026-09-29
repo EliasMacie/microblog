@@ -27,6 +27,10 @@ export default function NavBar(){
                 },
                 body: JSON.stringify({ content: postContent })
             })
+
+            if(response.ok) {
+                setModalOpen(false);
+            }
         }catch(error){
             console.error(error);
         }

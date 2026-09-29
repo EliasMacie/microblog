@@ -4,16 +4,18 @@ import { cabecalho } from '@/component/lib/cookie';
 import { cookies } from 'next/headers';
 
 export async function findAll(req: Request) {
-    // const cookieStore = await cookies()
-    // console.log(cookieStore.get('access_token'))
+    const id = await GetUserId(req);
+    const cookieStore = await cookies();
     let data;
 
+    console.log("ID do usuário no findAll:", id);  
+
     try {
-        const response = await fetch('http://localhost:4000/post/', {
+        const response = await fetch(`http://localhost:4000/post/rec_auth/${id}`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
-                // 'Authorization': `Bearer ${cookieStore.get('access_token')?.value}`
+                'Authorization': `Bearer ${cookieStore.get('access_token')?.value}`
             },
         })
 

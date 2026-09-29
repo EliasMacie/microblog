@@ -2,14 +2,17 @@
 import { useEffect, useState } from 'react';
 import Card from '../post/Card';
 import styles from './Conteudo.module.css'
+import { formatDate } from "@/lib/formatDate"
 
 type posts = {
+    user_liked: boolean | undefined;
     post_id: number;
     conteudo: string;
     perfil_id: number;
     username: string;
     nome: string;
     created_at: string;
+    total_likes: number;
 }
 
 export default function Conteudo(){
@@ -17,7 +20,7 @@ export default function Conteudo(){
 
     const buscarPosts = async () => {
         try {
-            const response = await fetch('http://localhost:4000/post/', {
+            const response = await fetch('/api/post/', {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -47,7 +50,9 @@ export default function Conteudo(){
                     perfil_id={post.perfil_id}
                     username={post.username}
                     nome={post.nome}
-                    created_at={new Date(post.created_at).toLocaleDateString("en-US", {month: "short", day: "numeric",})}
+                    user_liked={post.user_liked}
+                    total_likes={post.total_likes}
+                    created_at={formatDate(post.created_at)}
                 />
             ))
             }
