@@ -1,47 +1,50 @@
-type CommentNode = {
+
+export type CommentData = {
     id: number;
     conteudo: string;
     created_at: string;
     perfil_id: number;
     post_id: number;
     pai_id: number | null;
+    username: string,
+	nome: string,
+    total_likes: number,
+	user_liked: number,
+    visualizacoes: number | null,
+};
 
+export type CommentNode = CommentData & {
     children: CommentNode[];
-}
+};
 
-export function buildCommentTree(comments: CommentNode[]) {
+export function buildCommentTree(
+    comments: CommentData[]
+): CommentNode[] {
+    const map = new Map<number, CommentNode>();
+    const roots: CommentNode[] = [];
 
-        const map = new Map<number, CommentNode>();
-
-        const roots: CommentNode[] = [];
-
-        comments.forEach(comment => {
-            map.set(comment.id, {
-                ...comment,
-                children: [],
-            });
+    // Criar um nó para cada comentário
+    for (const comment of comments) {
+        map.set(comment.id, {
+            ...comment,
+            children: [],
         });
-
-        comments.forEach(comment => {
-
-            const node = map.get(comment.id)!;
-
-            if (comment.pai_id === null) {
-
-                roots.push(node);
-
-            } else {
-
-                const parent = map.get(comment.pai_id);
-
-                if (parent) {
-                    parent.children.push(node);
-                }
-
-            }
-
-        });
-
-        return roots;
-
     }
+
+    // Ligar cada comentário ao respetivo pai
+    for (const node of map.values()) {
+        if (node.pai_id === null) {
+            roots.push(node);
+        } else {
+            const parent = map.get(node.pai_id);
+
+            if (parent) {
+                parent.children.push(node);
+            } else {
+                roots.push(node);
+            }
+        }
+    }
+
+    return roots;
+}

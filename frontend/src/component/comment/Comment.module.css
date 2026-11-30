@@ -1,33 +1,94 @@
-.conteiner{
+.thread{
     display: flex;
-    flex-direction: row;
-    gap: 10px;
-    padding: 5px 0px;
+    flex-direction: column;
+}
+
+/* só o comentário raiz tem a divisória inferior */
+.root{
     border-bottom: 1px solid #F1EDED;
-    border-top: 1px solid #F1EDED;
 }
 
-.perfil{
-
+.row{
+    display: flex;
+    gap: 12px;
+    padding-top: 5px;
 }
-.dot{
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background-color: #D9D9D9;
+
+.perfil1{
+    position: relative;
+    width: 36px;
+    flex-shrink: 0;
 }
 
 .userImage{
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background-color: #D9D9D9;
+    /* background-color: #D9D9D9; */
+    background-color: blue;
+}
+
+/* linha que desce do avatar do pai até às respostas */
+.linha{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 35px;
+    bottom: 0;
+    width: 2px;
+    border-radius: 999px;
+    background-color: #CFD9DE;
 }
 
 .main{
     display: flex;
     flex-direction: column;
     width: 100%;
+    padding-bottom: 12px;
+}
+
+/* ---------- RESPOSTAS ---------- */
+
+/* 18px = metade do avatar → alinha com a linha do pai */
+.replies{
+    margin-left: 18px;
+}
+
+.reply{
+    position: relative;
+    padding-left: 21px;      /* espaço para a curva */
+}
+
+/* curva em "L" que entra no avatar da resposta */
+.reply::before{
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 0;
+    width: 20px;
+    height: 23px;            /* padding-top (5) + metade do avatar (18) */
+    border-left: 2px solid #CFD9DE;
+    border-bottom: 2px solid #CFD9DE;
+    border-bottom-left-radius: 14px;
+}
+
+/* continua a linha vertical se houver outra resposta abaixo */
+.reply:not(:last-child)::after{
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 23px;
+    bottom: 0;
+    border-left: 2px solid #CFD9DE;
+}
+
+/* ---------- RESTO ---------- */
+
+.dot{
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #D9D9D9;
 }
 
 .header{
@@ -52,10 +113,16 @@
     display: flex;
 }
 
-
-.status{
+.mainStatus{
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-top: 2px;
+}
+
+@media (max-width: 360px) {
+    .dot,
+    .date{
+        display: none;
+    }
 }

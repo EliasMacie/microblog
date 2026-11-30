@@ -55,10 +55,14 @@ export default function Card({ post_id, conteudo, perfil_id, username, nome, tot
         router.push(`/${username}/post/${post_id}`)
     }
 
+    const goPerfil = () => {
+        router.push(`/${username}/post/`)
+    }
+
     return(
         <div className={styles.conteiner}>
             <div className={styles.perfil}>
-                <div className={styles.userImage}></div>
+                <div className={styles.userImage} onClick={goPerfil}></div>
             </div>
             <div className={styles.main}>
                 <div className={styles.header}>
@@ -77,22 +81,22 @@ export default function Card({ post_id, conteudo, perfil_id, username, nome, tot
                 </div>
                 <div className={styles.status}>
                     <div style={{display:"flex", gap:"5px", alignItems:"center"}}>
-                        <i className="bi bi-chat" style={{color:"#737373"}}></i>
-                        <p style={{fontSize:"12px", color:"#737373"}}>63</p>
+                    <i className="bi bi-chat" style={{color:"#737373", fontSize:"16px"}}></i>
+                        <p style={{fontSize:"16px", color:"#737373"}}>63</p>
                     </div>
                     <div style={{display:"flex", gap:"5px", alignItems:"center", padding:"2px 5px", borderRadius:"5px"}}>
-                        <i className="bi bi-repeat" style={{color:"#737373"}}></i>
-                        <p style={{fontSize:"12px", color:"#737373"}}>1.2K</p>
+                        <i className="bi bi-repeat" style={{color:"#737373", fontSize:"16px"}}></i>
+                        <p style={{fontSize:"16px", color:"#737373"}}>1.2K</p>
                     </div>
                     <div onClick={like} style={{display:"flex", gap:"5px", alignItems:"center"}}>
-                        <i className={iconeLike} style={{color:`${colorLike}`}}></i>
-                        <p style={{fontSize:"12px", color:`${colorLike}`}}>{likes}</p>
+                        <i className={iconeLike} style={{color:`${colorLike}`, fontSize:"16px"}}></i>
+                        <p style={{fontSize:"16px", color:`${colorLike}`}}>{likes}</p>
                     </div>
                     <div style={{display:"flex", gap:"5px", alignItems:"center"}}>
-                        <i className="bi bi-reception-3" style={{ alignSelf:"flex-start", color:"#737373"}}></i>
-                        <p style={{fontSize:"12px", color:"#737373"}}>442K</p>
+                        <i className="bi bi-reception-3" style={{ alignSelf:"flex-start", color:"#737373", fontSize:"16px"}}></i>
+                        <p style={{fontSize:"16px", color:"#737373"}}>442K</p>
                     </div>
-                    <i className="bi bi-bookmark" style={{fontSize:"21px", color:"#737373"}}></i>
+                    <i className="bi bi-bookmark" style={{fontSize:"20px", color:"#737373"}}></i>
                 </div>
             </div>
         </div>

@@ -2,11 +2,15 @@
     display: flex;
     flex-direction: column;
     height: 100vh;
-    padding: 0px 15px;
+    padding: 0px 10px;
 }
 
 .header{
- flex: 0 0 65px;
+    display: flex;
+    flex: 0 0 65px;
+    gap: 20px;
+    font-size: 20px;
+    align-items: center;
 }
 
 .main{
@@ -56,7 +60,7 @@
 
 .mainInfo{
     display: flex;
-    font-size: 14px;
+    font-size: 16px;
     border-bottom: 1px solid #F1EDED;
     padding-bottom: 7px;
     color: #737373;

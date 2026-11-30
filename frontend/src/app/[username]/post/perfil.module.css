@@ -1,0 +1,128 @@
+.conteiner{
+    height: 100vh;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+}
+
+.perfil{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.header{
+    display: flex;
+    height: 35px;
+    padding: 30px 0px;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.banner{
+    display: flex;
+    background-color: #D9D9D9;
+    height: 130px;
+    width: 100%;
+}
+
+.perfilImage{
+    position: absolute;
+    top: 150px;
+    left: 10px;
+    width: 80px;
+    height: 80px;
+    background-color: blue;
+    border: 3px solid white;
+    border-radius: 100%;
+}
+
+.name{
+    padding: 0px 10px;
+}
+
+.status{
+    display: flex;
+    gap: 10px;
+}
+
+.follow{
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px;
+    align-items: center;
+    gap: 5px;
+}
+
+.maisOpcoes{
+    display: flex;
+    height: 35px;
+    width: 35px;
+    border-radius: 100%;
+    background-color: #D9D9D9;
+    justify-content: center;
+    align-items: center;
+}
+
+.followButton{
+    display: flex;
+    background-color: blue;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 30px;
+    gap: 2px;
+    align-items: center;
+}
+
+.nav{
+    display: flex;
+    justify-content: space-between;
+}
+
+.navLink{
+    all: unset;
+    cursor: pointer;
+    padding: 5px 0px;
+}
+
+.ativo{
+    all: unset;
+    cursor: pointer;
+    padding: 5px 0px;
+    border-bottom: 4px solid blue;
+}
+
+.navItem{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0px 15px;
+}
+
+.bio{
+    padding: 10px;
+}
+
+.numPost{
+    font-size: 12px;
+}
+
+.back{
+    display: flex;
+    justify-content: center;
+    flex: 1;
+}
+
+.search{
+    display: flex;
+    flex: 1;
+    justify-content: center;
+}
+
+.info{
+    display: flex;
+    flex-direction: column;
+    flex: 6;
+    padding-left: 15px;
+}

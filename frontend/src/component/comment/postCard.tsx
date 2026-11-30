@@ -4,23 +4,28 @@ import { useEffect, useState } from 'react';
 import styles from './PostCard.module.css';
 import Comment from '@/component/comment/Comment';
 import { formatDate } from '@/lib/formatDate';
-import { buildCommentTree } from '@/lib/buildCommentTree'
+import { useRouter } from 'next/navigation';
+import { 
+    buildCommentTree,
+    CommentNode
+} from '@/lib/buildCommentTree'
 
-type CommentNode = {
-    id: number;
-    conteudo: string;
-    created_at: string;
-    perfil_id: number;
-    post_id: number;
-    pai_id: number | null;
+// type CommentNode = {
+//     id: number;
+//     conteudo: string;
+//     created_at: string;
+//     perfil_id: number;
+//     post_id: number;
+//     pai_id: number | null;
 
-    username: string;
-    nome: string;
-    total_likes: number;
-    user_liked?: boolean;
+//     username: string;
+//     nome: string;
+//     total_likes: number;
+//     user_liked?: boolean;
 
-    children: CommentNode[];
-}
+//     children: CommentNode[];
+// }
+
 
 export default function PostCard({
     params,
@@ -32,6 +37,7 @@ export default function PostCard({
 }) {
     const { username, post_id } = params;
     const [comments, setComments] = useState<CommentNode[]>([]);
+    const router =  useRouter();
 
     const getComments = async () => {
         try{
@@ -48,7 +54,7 @@ export default function PostCard({
 
                 const tree = buildCommentTree(data.comments);
 
-                setComments(data.comments);
+                setComments(tree);
             }
         } catch( error ) {
             console.error(error);
@@ -61,21 +67,32 @@ export default function PostCard({
         getComments();
     }, [])
 
+    const goHome = () => {
+        router.push('../../../home')
+    }
+    const goPerfil = () => {
+        router.push(`/${username}/post/`)
+    }
+
     return (
+        <>
         <div className={styles.conteiner}>
-            <div className={styles.header}></div>
+            <div className={styles.header}>
+                <i className='bi bi-arrow-left' style={{fontSize:"24px"}} onClick={goHome}></i>
+                <p>Post</p>
+            </div>
             <div className={styles.main}>
                 <div className={styles.mainHeader}>
                     <div style={{display:"flex", gap:"10px"}}>
-                        <div className={styles.userImage}></div>
+                        <div className={styles.userImage} onClick={goPerfil}></div>
                         <div className={styles.userInfo}>
                             <p>duda</p>
                             <p>@{username}</p>
                         </div>
                     </div>
                     <div style={{display:"flex", gap:"10px"}}>
-                        <p className={styles.follow} style={{}}>follow</p>
-                        <i className={'bi bi-three-dots'}></i>
+                        <p className={styles.follow} style={{}}>Seguir</p>
+                        <i className={'bi bi-three-dots'} style={{fontSize:"16px"}}></i>
                     </div>
                 </div>
                 <div className={styles.mainContent}>
@@ -86,22 +103,22 @@ export default function PostCard({
                 </div>
                 <div className={styles.mainStatus}>
                     <div style={{display:"flex", gap:"5px", alignItems:"center"}}>
-                        <i className="bi bi-chat" style={{color:"#737373"}}></i>
-                        <p style={{fontSize:"12px", color:"#737373"}}>63</p>
+                        <i className="bi bi-chat" style={{color:"#737373", fontSize:"16px"}}></i>
+                        <p style={{fontSize:"16px", color:"#737373"}}>63</p>
                     </div>
                     <div style={{display:"flex", gap:"5px", alignItems:"center", padding:"2px 5px", borderRadius:"5px"}}>
-                        <i className="bi bi-repeat" style={{color:"#737373"}}></i>
-                        <p style={{fontSize:"12px", color:"#737373"}}>1.2K</p>
+                        <i className="bi bi-repeat" style={{color:"#737373", fontSize:"16px"}} ></i>
+                        <p style={{fontSize:"16px", color:"#737373"}}>1.2K</p>
                     </div>
                     <div style={{display:"flex", gap:"5px", alignItems:"center"}}>
-                        <i className={'bi bi-heart'} style={{color:``}}></i>
-                        <p style={{fontSize:"12px"}}>1k</p>
+                        <i className={'bi bi-heart'} style={{color:``, fontSize:"16px"}}></i>
+                        <p style={{fontSize:"16px"}}>1k</p>
                     </div>
                     <div style={{display:"flex", gap:"5px", alignItems:"center", padding:"2px 5px", borderRadius:"5px"}}>
-                        <i className="bi bi-share" style={{color:"#737373"}}></i>
-                        <p style={{fontSize:"12px", color:"#737373"}}>1.2K</p>
+                        <i className="bi bi-share" style={{color:"#737373", fontSize:"16px"}}></i>
+                        <p style={{fontSize:"16px", color:"#737373"}}>1.2K</p>
                     </div>
-                    <i className="bi bi-bookmark" style={{fontSize:"21px", color:"#737373"}}></i>
+                    <i className="bi bi-bookmark" style={{fontSize:"20px", color:"#737373"}}></i>
                 </div>
             </div>
             <div className={styles.filter}>
@@ -113,25 +130,14 @@ export default function PostCard({
             <div className={styles.comment}>
                 {comments.map((comment) => (
                     <Comment
-
                         key={comment.id}
-
-                        comment={{
+                        comentario={{
                             ...comment,
-
-                            username:"tomas124",
-
-                            nome:"tomas mateus",
-
-                            total_likes:1,
-
-                            created_at:formatDate(comment.created_at)
-
                         }}
-
                     />
                 ))}
             </div>
         </div>
+        </>
     )
 }
