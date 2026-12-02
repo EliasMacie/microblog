@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import Card from '../post/Card';
 import styles from './Conteudo.module.css'
 import { formatDate } from "@/lib/formatDate"
@@ -13,32 +14,38 @@ type posts = {
     nome: string;
     created_at: string;
     total_likes: number;
+    total_comentario: number;
+}
+
+const buscarPosts = async () => {
+    try {
+        const response = await fetch('/api/post/', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+        if (!response.ok){
+            throw new Error(`Erro ao listar post no frontend:, ${response.statusText}`)
+        }
+        const data = await response.json();
+        return data.posts
+    }catch(error){
+        console.error("Erro ao buscar posts:", error);
+    }
 }
 
 export default function Conteudo(){
-    const [posts, setPosts] = useState<posts[]>([]);
+    const qc = useQueryClient();
 
-    const buscarPosts = async () => {
-        try {
-            const response = await fetch('/api/post/', {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                }
-            });
-            if (!response.ok){
-                console.error("Erro ao listar post no frontend:", response.statusText);
-            }
-            const data = await response.json();
-            setPosts(data.posts);
-        }catch(error){
-            console.error("Erro ao buscar posts:", error);
+    const { data: posts = [], isLoading, isError } = useQuery({
+        queryKey: ['posts'],
+        queryFn: async () => {
+            const lista = await buscarPosts();
+            lista.forEach((p: posts) => qc.setQueryData(['post', String(p.post_id)], p));
+            return lista;
         }
-    }
-
-    useEffect(() => {
-        buscarPosts();
-    }, [])
+    })
 
     return(
         <div className={styles.conteiner}>
@@ -52,6 +59,7 @@ export default function Conteudo(){
                     nome={post.nome}
                     user_liked={post.user_liked}
                     total_likes={post.total_likes}
+                    total_comentario={post.total_comentario}
                     created_at={formatDate(post.created_at)}
                 />
             ))

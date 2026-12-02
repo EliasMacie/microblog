@@ -9,6 +9,8 @@ import {
     buildCommentTree,
     CommentNode
 } from '@/lib/buildCommentTree'
+import { error } from 'console';
+import { useQuery } from '@tanstack/react-query';
 
 // type CommentNode = {
 //     id: number;
@@ -25,6 +27,17 @@ import {
 
 //     children: CommentNode[];
 // }
+type posts = {
+    user_liked: boolean | undefined;
+    post_id: number;
+    conteudo: string;
+    perfil_id: number;
+    username: string;
+    nome: string;
+    created_at: string;
+    total_likes: number;
+    total_comentario: number;
+}
 
 
 export default function PostCard({
@@ -38,6 +51,22 @@ export default function PostCard({
     const { username, post_id } = params;
     const [comments, setComments] = useState<CommentNode[]>([]);
     const router =  useRouter();
+    const [colorLike, setColorLike] = useState("")
+    const [iconeLike, setIconeLike] = useState("bi bi-heart")
+    const [likes, setLikes] = useState("")
+
+    const { data: post, isLoading, isError } = useQuery<posts>({
+        queryKey: ['post', post_id],
+        queryFn: async () => {
+            const res = await fetch(`/api/post?post_id=${post_id}`);
+            if (!res.ok) throw new Error(`Erro ao buscar o post: ${res.statusText}`);
+            const data = await res.json();
+            return data.posts[0]; // ou data.post, conforme sua API
+        },
+    });
+
+    if (isLoading) return <p>Carregando...</p>;
+    if (isError || !post) return <p>Post não encontrado.</p>;
 
     const getComments = async () => {
         try{
@@ -62,7 +91,6 @@ export default function PostCard({
     }
 
     
-
     useEffect (() => {
         getComments();
     }, [])
@@ -73,6 +101,45 @@ export default function PostCard({
     const goPerfil = () => {
         router.push(`/${username}/post/`)
     }
+
+    const like = async () => {
+        const response = await fetch(`/api/post?op=like&post_id=${post_id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+        const data = await response.json();
+        if (!data.sucesso){
+            console.error("Error a dar like no front:", response.statusText);
+        }
+    }
+
+    useEffect(() => {
+        if (post.total_likes > 999 && post.total_likes < 1000000) {
+            setLikes(post.total_likes / 1000 + "K");
+        } else {
+            setLikes(post.total_likes.toString());
+        }
+        if (post.user_liked) {
+            setColorLike("#ff0000");
+            setIconeLike("bi bi-heart-fill");
+        }else{
+            setColorLike("#737373");
+            setIconeLike("bi bi-heart");
+        }
+    },[post.total_likes])
+
+    // key={post.post_id}
+    //                 post_id={post.post_id}
+    //                 conteudo={post.conteudo}
+    //                 perfil_id={post.perfil_id}
+    //                 username={post.username}
+    //                 nome={post.nome}
+    //                 user_liked={post.user_liked}
+    //                 total_likes={post.total_likes}
+    //                 total_comentario={post.total_comentario}
+    //                 created_at={formatDate(post.created_at)}
 
     return (
         <>
@@ -86,8 +153,8 @@ export default function PostCard({
                     <div style={{display:"flex", gap:"10px"}}>
                         <div className={styles.userImage} onClick={goPerfil}></div>
                         <div className={styles.userInfo}>
-                            <p>duda</p>
-                            <p>@{username}</p>
+                            <p>{post.nome}</p>
+                            <small style={{color:"#737373"}}>@{post.username}</small>
                         </div>
                     </div>
                     <div style={{display:"flex", gap:"10px"}}>
@@ -96,7 +163,7 @@ export default function PostCard({
                     </div>
                 </div>
                 <div className={styles.mainContent}>
-                    minha mae surtou pq ela quer colocar family link no meu celular e eu dei risada e falei q nao (tenho 18 anos) {post_id}
+                    {post.conteudo}
                 </div>
                 <div className={styles.mainInfo}>
                     <p>4:13 AM · </p> <p>May 16,</p> <p>2026 ·</p> <p><small style={{color:"black", fontWeight:"bold"}}>160.4K</small> Views</p>
@@ -104,19 +171,19 @@ export default function PostCard({
                 <div className={styles.mainStatus}>
                     <div style={{display:"flex", gap:"5px", alignItems:"center"}}>
                         <i className="bi bi-chat" style={{color:"#737373", fontSize:"16px"}}></i>
-                        <p style={{fontSize:"16px", color:"#737373"}}>63</p>
+                        <p style={{fontSize:"16px", color:"#737373"}}>{post.total_comentario}</p>
                     </div>
                     <div style={{display:"flex", gap:"5px", alignItems:"center", padding:"2px 5px", borderRadius:"5px"}}>
                         <i className="bi bi-repeat" style={{color:"#737373", fontSize:"16px"}} ></i>
-                        <p style={{fontSize:"16px", color:"#737373"}}>1.2K</p>
+                        <p style={{fontSize:"16px", color:"#737373"}}>0</p>
                     </div>
-                    <div style={{display:"flex", gap:"5px", alignItems:"center"}}>
-                        <i className={'bi bi-heart'} style={{color:``, fontSize:"16px"}}></i>
-                        <p style={{fontSize:"16px"}}>1k</p>
+                    <div onClick={like} style={{display:"flex", gap:"5px", alignItems:"center"}}>
+                        <i className={iconeLike} style={{color:`${colorLike}`, fontSize:"16px"}}></i>
+                        <p style={{fontSize:"16px", color:`${colorLike}`}}>{likes}</p>
                     </div>
                     <div style={{display:"flex", gap:"5px", alignItems:"center", padding:"2px 5px", borderRadius:"5px"}}>
                         <i className="bi bi-share" style={{color:"#737373", fontSize:"16px"}}></i>
-                        <p style={{fontSize:"16px", color:"#737373"}}>1.2K</p>
+                        <p style={{fontSize:"16px", color:"#737373"}}>0</p>
                     </div>
                     <i className="bi bi-bookmark" style={{fontSize:"20px", color:"#737373"}}></i>
                 </div>

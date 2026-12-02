@@ -9,7 +9,6 @@ export default function Home(){
         <div className={styles.conteiner}>
             <div className={styles.main}>
                 <Header/>
-                
                 <Conteudo/>
                 <NavBar/>
             </div>

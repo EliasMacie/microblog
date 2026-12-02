@@ -11,11 +11,12 @@ type props = {
     total_likes: number;
     created_at: string;
     user_liked?: boolean;
+    total_comentario: number;
 }
 
 
 
-export default function Card({ post_id, conteudo, perfil_id, username, nome, total_likes, user_liked, created_at }:props){
+export default function Card({ post_id, conteudo, perfil_id, username, nome, total_likes, total_comentario,user_liked, created_at }:props){
 
     const [colorLike, setColorLike] = useState("")
     const [iconeLike, setIconeLike] = useState("bi bi-heart")
@@ -82,7 +83,7 @@ export default function Card({ post_id, conteudo, perfil_id, username, nome, tot
                 <div className={styles.status}>
                     <div style={{display:"flex", gap:"5px", alignItems:"center"}}>
                     <i className="bi bi-chat" style={{color:"#737373", fontSize:"16px"}}></i>
-                        <p style={{fontSize:"16px", color:"#737373"}}>63</p>
+                        <p style={{fontSize:"16px", color:"#737373"}}>{total_comentario}</p>
                     </div>
                     <div style={{display:"flex", gap:"5px", alignItems:"center", padding:"2px 5px", borderRadius:"5px"}}>
                         <i className="bi bi-repeat" style={{color:"#737373", fontSize:"16px"}}></i>
