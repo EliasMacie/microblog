@@ -15,7 +15,6 @@ export class CommentController {
     
     @Get('post/:post_id')
     async findAll(@Param() params:any){
-        console.log("CONTROLLER RECEBEU:", params.post_id);
         return this.commentService.findAll(params.post_id);
     }
 }
