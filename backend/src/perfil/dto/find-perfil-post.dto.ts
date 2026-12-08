@@ -1,3 +1,4 @@
 export class FindPerfilPost{
-    perfilId!: number;
+    perfilId?: number;
+    username!: string;
 }

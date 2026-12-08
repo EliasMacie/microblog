@@ -1,15 +1,70 @@
 'use client'
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './perfil.module.css'
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
+import Card from '@/component/post/Card';
+import { posts } from '@/lib/postType';
+import { perfil } from '@/lib/perfilType';
+import { Cagliostro } from 'next/font/google';
+import { formatDate } from '@/lib/formatDate';
 
 
 export default function Post(){
     const router = useRouter()
-    const [ativo, setAtivo] = useState('posts') 
+    const [ativo, setAtivo] = useState('posts')
+    const [perfil, setPerfil] = useState<perfil | null>(null);
+    const [posts, setPosts] = useState<posts[]>([])
+
+    const params = useParams<{ username: string }>();
+    const username = params.username;
+
     const goHome = () => {
         router.push('../home')
     }
+
+    const fetchPerfil = async () => {
+        try{
+            const response = await fetch(`/api/perfil?op=perfil&username=${username}`,{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            
+            if(response.ok){
+                const data = await response.json();
+                console.log("Resposta da API:", data);
+                setPerfil(data.perfil[0] ?? null);
+            }
+        }catch(error){
+            console.error("Erro ao fazer a requisição dos dados do perfio", error)
+        }
+    }
+
+    const fetchPostPerfil = async () => {
+        try{
+            const response = await fetch(`/api/perfil?op=${ativo}&username=${username}`,{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            
+            if(response.ok){
+                const data = await response.json();
+                setPosts(data.posts)
+            }
+        }catch(error){
+            console.error("Erro ao fazer a requisição")
+        }
+    }
+    
+    useEffect(() => {
+        fetchPostPerfil();
+    }, [ativo]);
+    useEffect(() => {
+        fetchPerfil();
+    }, []);
 
     return(
         <div className={styles.conteiner}>
@@ -19,7 +74,7 @@ export default function Post(){
                         <i className="bi bi-arrow-left" style={{fontSize: "24px"}}></i>
                     </div>
                     <div className={styles.info}>
-                        <div className={styles.perfilName}>Carlos Thomas</div>
+                        <div className={styles.perfilName}>nome</div>
                         <div className={styles.numPost}>3 post</div>
                     </div>
                     <div className={styles.search}>
@@ -33,16 +88,15 @@ export default function Post(){
                     <div className={styles.maisOpcoes}><i className='bi bi-three-dots'></i></div>
                 </div>
                 <div className={styles.name}>
-                    <p style={{fontSize:"20px"}}>Carlos Thomas</p>
-                    <small style={{fontSize:"14px", color:"#737373"}}>@carlos2023</small>
+                    <p style={{fontSize:"20px"}}>{perfil?.nome}</p>
+                    <small style={{fontSize:"14px", color:"#737373"}}>@{perfil?.username}</small>
                     <div className={styles.status}>
-                        <small style={{fontSize:"14px", color:"#737373"}}><span style={{color:"black"}}>50k</span> seguidores</small>
-                        <small style={{fontSize:"14px", color:"#737373"}}><span style={{color:"black"}}>12</span> seguindo</small>
+                        <small style={{fontSize:"14px", color:"#737373"}}><span style={{color:"black"}}>{perfil?.total_seguidores}</span> seguidores</small>
+                        <small style={{fontSize:"14px", color:"#737373"}}><span style={{color:"black"}}>{perfil?.total_seguindo}</span> seguindo</small>
                     </div>
                 </div>
                 <p className={styles.bio}>
-                    oi, eu sou carlos, e esse é o meu perfil.
-                    Bem vindo ao meu mundo
+                    {perfil?.bio}
                 </p>
                 <nav>
                     <ul className={styles.nav}>
@@ -53,6 +107,23 @@ export default function Post(){
                     </ul>
                 </nav>
             </div>
+            <div className={styles.cards}>
+                {posts.map((post) => (
+                    <Card 
+                        key={post.post_id}
+                        post_id={post.post_id}
+                        conteudo={post.conteudo}
+                        perfil_id={post.perfil_id}
+                        username={post.username}
+                        nome={post.nome}
+                        user_liked={post.user_liked}
+                        total_likes={post.total_likes}
+                        total_comentario={post.total_comentario}
+                        created_at={formatDate(post.created_at)}
+                    />
+                ))}
+            </div>
+            
         </div>
     )
 }

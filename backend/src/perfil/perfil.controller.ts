@@ -5,13 +5,13 @@ import { PerfilService } from './perfil.service';
 export class PerfilController {
     constructor(private perfilService: PerfilService) {}
 
-    @Get(':perfil_id')
+    @Get(':username')
     async findPerfil(@Param() params:any){
-        return this.perfilService.findPerfilInfo(params.perfil_id)
+        return this.perfilService.findPerfilInfo(params.username)
     }
 
-    @Get(':perfil_id/posts')
+    @Get(':username/posts')
     async findPostP(@Param() params:any){
-        return this.perfilService.findPostPerfil(params.perfil_id)
+        return this.perfilService.findPostPerfil(params.username)
     }
 }

@@ -1,19 +1,22 @@
 import { Injectable } from '@nestjs/common'
 import { DataSource } from 'typeorm'
 import { FindPerfilPost } from './dto/find-perfil-post.dto'
+import { GetUserId } from 'src/functions/services/getUserId';
+
 
 @Injectable()
 export class PerfilService {
     constructor(
-        private readonly dataSource: DataSource
+        private readonly dataSource: DataSource,
+        private readonly getUserId: GetUserId
     ){}
 
-    async findPerfilInfo(perfil_id: number){
-        const sql = `CALL perfil(?, ?, NULL, NULL, NULL, NULL, NULL, NULL, NULL)`
+    async findPerfilInfo(username: string){
+        const sql = `CALL perfil(?, NULL, NULL, NULL, ?, NULL, NULL, NULL, NULL)`
 
         const params = [
             'perfil_detalhado',
-            perfil_id,
+            username,
         ];
 
         try{
@@ -28,12 +31,14 @@ export class PerfilService {
     }
 
 
-    async findPostPerfil(perfil_id: number){
+    async findPostPerfil(username: string){
+        const userId = await this.getUserId.byUsername(username)
+
         const sql = `CALL post(?, NULL, ?, NULL, NULL, @sucesso, @id)`
 
         const params = [
             'listar_por_perfil',
-            perfil_id,
+            userId,
         ]
 
         try {

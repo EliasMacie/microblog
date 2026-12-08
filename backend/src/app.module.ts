@@ -9,6 +9,7 @@ import { PostModule } from './post/post.module';
 import { UserModule } from './user/user.module';
 import { CommentModule } from './comment/comment.module';
 import { PerfilModule } from './perfil/perfil.module';
+import { FunctionsModule } from './functions/functions.module';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { PerfilModule } from './perfil/perfil.module';
     CommentModule,
     UserModule,
     PerfilModule,
+    FunctionsModule,
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: '../.env',

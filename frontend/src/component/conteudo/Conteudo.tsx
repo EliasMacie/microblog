@@ -4,18 +4,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import Card from '../post/Card';
 import styles from './Conteudo.module.css'
 import { formatDate } from "@/lib/formatDate"
+import { posts } from '@/lib/postType'
 
-type posts = {
-    user_liked: boolean | undefined;
-    post_id: number;
-    conteudo: string;
-    perfil_id: number;
-    username: string;
-    nome: string;
-    created_at: string;
-    total_likes: number;
-    total_comentario: number;
-}
+
 
 const buscarPosts = async () => {
     try {
