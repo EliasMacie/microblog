@@ -1,5 +1,5 @@
 export type posts = {
-    user_liked: boolean;
+    user_liked?: boolean;
     post_id: number;
     conteudo: string;
     perfil_id: number;
@@ -8,4 +8,6 @@ export type posts = {
     created_at: string;
     total_likes: number;
     total_comentario: number;
+    total_repost: number;
+    user_reposted?: boolean;
 }

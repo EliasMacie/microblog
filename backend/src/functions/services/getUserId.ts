@@ -19,8 +19,6 @@ export class GetUserId {
             const result =  await this.dataSource.query(sql, params);
             const id = result[0]?.[0]?.id ?? null;
 
-            console.log(id)
-
             return id;
         }catch(error){
             console.error("erro na procura do perfil",  error)

@@ -51,6 +51,8 @@ export default function Conteudo(){
                     user_liked={post.user_liked}
                     total_likes={post.total_likes}
                     total_comentario={post.total_comentario}
+                    total_repost={post.total_repost}
+                    user_reposted={post.user_reposted}
                     created_at={formatDate(post.created_at)}
                 />
             ))

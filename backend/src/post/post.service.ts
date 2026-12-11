@@ -56,6 +56,26 @@ export class PostService {
         return { sucesso};
     }
 
+    async repostPost(post_id: string, perfil_id: string) {
+        const sql = `CALL repost(?, ?, ?)`;
+
+        const params = [
+            'criar',
+            parseInt(post_id),
+            parseInt(perfil_id),
+        ];
+
+        try {
+            await this.dataSource.query(sql, params);
+
+            return {sucesso: true};
+        }catch(error){
+            console.error("erro ao repostar", error)
+            return {sucesso: false, message: 'erro ao repostar'};
+        }
+
+    }
+
     async findAll(perfil_id: any) {
         const id = parseInt(perfil_id);
 
@@ -76,6 +96,24 @@ export class PostService {
         }catch(error){
             console.error("erro ao listar os posts", error)
             return {sucesso: false, message: 'Erro ao listar os posts'};
+        }
+    }
+
+    async findOne(post_id: number) {
+
+        const sql = `CALL post(?, ?, NULL, NULL, NULL, @sucesso, @id)`;
+        const params = [
+            'detalhes',
+            post_id,
+        ]
+        try {
+            const result = await this.dataSource.query(sql, params);
+            const post = result[0][0];
+
+            return {sucesso: true, post};
+        }catch(error){
+            console.error("Erro buscar os detalhes do posts", error)
+            return {sucesso: false, message: 'Erro buscar os detalhes do posts'};
         }
     }
 }

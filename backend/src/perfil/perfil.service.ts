@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common'
 import { DataSource } from 'typeorm'
 import { FindPerfilPost } from './dto/find-perfil-post.dto'
 import { GetUserId } from 'src/functions/services/getUserId';
+import { VerificarPerfilDto } from './dto/verficar-perfil.dto';
 
 
 @Injectable()
@@ -11,12 +12,24 @@ export class PerfilService {
         private readonly getUserId: GetUserId
     ){}
 
+    async verificarPerfil(verficarPerfilDto: VerificarPerfilDto){
+
+        const perfilId = await this.getUserId.byUsername(verficarPerfilDto.username)
+        const visualizadorId = verficarPerfilDto.userId;
+        if(perfilId == visualizadorId){
+            return {result: true}
+        }else{
+            return {result: false}
+        }
+    }
+
     async findPerfilInfo(username: string){
-        const sql = `CALL perfil(?, NULL, NULL, NULL, ?, NULL, NULL, NULL, NULL)`
+        const userId = await this.getUserId.byUsername(username)
+        const sql = `CALL perfil(?, ?, NULL, NULL, NULL, NULL, NULL, NULL, NULL)`
 
         const params = [
             'perfil_detalhado',
-            username,
+            userId,
         ];
 
         try{

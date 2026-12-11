@@ -15,7 +15,6 @@ export async function findPerfil(req: Request){
             },
         })
         data = await response.json();
-        console.log(data)
         return {sucesso: data.sucesso, perfil:data.perfil}
 
     }catch (error) {

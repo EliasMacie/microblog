@@ -14,7 +14,7 @@ export function formatDate(date: string){
         if (hours < 24) return `${hours}h`;
         if (days < 14) return `${days}d`;
 
-        return postDate.toLocaleDateString("en-us", {
+        return postDate.toLocaleDateString("eng-us", {
             month: "short",
             day: "numeric",
             year: now.getFullYear() !== postDate.getFullYear()

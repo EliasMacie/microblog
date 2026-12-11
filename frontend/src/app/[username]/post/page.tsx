@@ -7,13 +7,16 @@ import { posts } from '@/lib/postType';
 import { perfil } from '@/lib/perfilType';
 import { Cagliostro } from 'next/font/google';
 import { formatDate } from '@/lib/formatDate';
+import { verificarPerfil } from '@/app/api/perfil/functions/verificarPerfil';
+import { getApelido } from '@/lib/getApelido';
 
 
 export default function Post(){
     const router = useRouter()
     const [ativo, setAtivo] = useState('posts')
-    const [perfil, setPerfil] = useState<perfil | null>(null);
+    const [perfil, setPerfil] = useState<perfil>();
     const [posts, setPosts] = useState<posts[]>([])
+    const [own, setOwn] = useState(false)
 
     const params = useParams<{ username: string }>();
     const username = params.username;
@@ -33,8 +36,26 @@ export default function Post(){
             
             if(response.ok){
                 const data = await response.json();
+                setPerfil(data.perfil[0]);
+            }
+        }catch(error){
+            console.error("Erro ao fazer a requisição dos dados do perfio", error)
+        }
+    }
+
+    const verificarPerfil = async () => {
+        try{
+            const response = await fetch(`/api/perfil?op=verificar&username=${username}`,{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            
+            if(response.ok){
+                const data = await response.json();
                 console.log("Resposta da API:", data);
-                setPerfil(data.perfil[0] ?? null);
+                setOwn(data.result);
             }
         }catch(error){
             console.error("Erro ao fazer a requisição dos dados do perfio", error)
@@ -64,6 +85,7 @@ export default function Post(){
     }, [ativo]);
     useEffect(() => {
         fetchPerfil();
+        verificarPerfil()
     }, []);
 
     return(
@@ -74,8 +96,8 @@ export default function Post(){
                         <i className="bi bi-arrow-left" style={{fontSize: "24px"}}></i>
                     </div>
                     <div className={styles.info}>
-                        <div className={styles.perfilName}>nome</div>
-                        <div className={styles.numPost}>3 post</div>
+                        <div className={styles.perfilName}>{getApelido(perfil?.nome?? "")}</div>
+                        <div className={styles.numPost}>{perfil?.num_post} posts</div>
                     </div>
                     <div className={styles.search}>
                         <i className="bi bi-search" style={{fontSize: "24px"}}></i>
@@ -84,12 +106,16 @@ export default function Post(){
                 <div className={styles.banner}></div>
                 <div className={styles.perfilImage}></div>
                 <div className={styles.follow}>
-                    <div className={styles.followButton}><i className='bi bi-plus' style={{fontSize:"16px"}}></i><p style={{fontSize:"14px"}}>Seguir</p></div>
+                    {own? 
+                        (<div className={styles.editButton}><i className='bi bi-pencil' style={{fontSize:"16px"}}></i><p style={{fontSize:"16px"}}>Editar</p></div>)
+                        :
+                        (<div className={styles.followButton}><i className='bi bi-plus' style={{fontSize:"16px"}}></i><p style={{fontSize:"16px"}}>Seguir</p></div>)
+                    }
                     <div className={styles.maisOpcoes}><i className='bi bi-three-dots'></i></div>
                 </div>
                 <div className={styles.name}>
-                    <p style={{fontSize:"20px"}}>{perfil?.nome}</p>
-                    <small style={{fontSize:"14px", color:"#737373"}}>@{perfil?.username}</small>
+                    <p style={{fontSize:"20px", fontWeight:"bold"}}>{perfil?.nome}</p>
+                    <small style={{fontSize:"16px", color:"#737373", marginTop:"3px"}}>@{perfil?.username}</small>
                     <div className={styles.status}>
                         <small style={{fontSize:"14px", color:"#737373"}}><span style={{color:"black"}}>{perfil?.total_seguidores}</span> seguidores</small>
                         <small style={{fontSize:"14px", color:"#737373"}}><span style={{color:"black"}}>{perfil?.total_seguindo}</span> seguindo</small>
@@ -119,6 +145,8 @@ export default function Post(){
                         user_liked={post.user_liked}
                         total_likes={post.total_likes}
                         total_comentario={post.total_comentario}
+                        total_repost={post.total_repost}
+                        user_reposted={post.user_reposted}
                         created_at={formatDate(post.created_at)}
                     />
                 ))}

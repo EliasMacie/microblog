@@ -40,6 +40,8 @@ type posts = {
 }
 
 
+
+
 export default function PostCard({
     params,
 }: {
@@ -55,18 +57,27 @@ export default function PostCard({
     const [iconeLike, setIconeLike] = useState("bi bi-heart")
     const [likes, setLikes] = useState("")
 
-    const { data: post, isLoading, isError } = useQuery<posts>({
-        queryKey: ['post', post_id],
-        queryFn: async () => {
-            const res = await fetch(`/api/post?post_id=${post_id}`);
-            if (!res.ok) throw new Error(`Erro ao buscar o post: ${res.statusText}`);
-            const data = await res.json();
-            return data.posts[0]; // ou data.post, conforme sua API
-        },
-    });
+    const buscarPost = async () => {
+    try {
+        const response = await fetch(`/api/post?op=detalhes&post_id=${post_id}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+        if (!response.ok){
+            throw new Error(`Erro ao buscar o post: ${response.statusText}`)
+        }
+        const data = await response.json();
+        return data.post
+    }catch(error){
+        console.error("Erro ao buscar posts:", error);
+        return {message:"erro ao buscar o post"}
+    }
+}
 
-    if (isLoading) return <p>Carregando...</p>;
-    if (isError || !post) return <p>Post não encontrado.</p>;
+    
+
 
     const getComments = async () => {
         try{
@@ -115,31 +126,32 @@ export default function PostCard({
         }
     }
 
-    useEffect(() => {
-        if (post.total_likes > 999 && post.total_likes < 1000000) {
-            setLikes(post.total_likes / 1000 + "K");
-        } else {
-            setLikes(post.total_likes.toString());
-        }
-        if (post.user_liked) {
-            setColorLike("#ff0000");
-            setIconeLike("bi bi-heart-fill");
-        }else{
-            setColorLike("#737373");
-            setIconeLike("bi bi-heart");
-        }
-    },[post.total_likes])
+    // useEffect(() => {
+    //     if (Number(post?.total_likes) > 999 && Number(post?.total_likes) < 1000000) {
+    //         setLikes(Number(post?.total_likes) / 1000 + "K");
+    //     } else {
+    //         setLikes(post.total_likes));
+    //     }
+    //     if (Number(post?.user_liked) === 1) {
+    //         setColorLike("#ff0000");
+    //         setIconeLike("bi bi-heart-fill");
+    //     }else{
+    //         setColorLike("#737373");
+    //         setIconeLike("bi bi-heart");
+    //     }
+    // },[post?.total_likes])
 
-    // key={post.post_id}
-    //                 post_id={post.post_id}
-    //                 conteudo={post.conteudo}
-    //                 perfil_id={post.perfil_id}
-    //                 username={post.username}
-    //                 nome={post.nome}
-    //                 user_liked={post.user_liked}
-    //                 total_likes={post.total_likes}
-    //                 total_comentario={post.total_comentario}
-    //                 created_at={formatDate(post.created_at)}
+    const { data: post, isLoading, isError } = useQuery<posts>({
+        queryKey: ['post', post_id],
+        queryFn: async () => {
+            const po = await buscarPost();
+            return po;
+        },
+    });
+
+    if (isLoading) return <p>Carregando...</p>;
+    if (isError || !post) return <p>Post não encontrado.</p>;
+
 
     return (
         <>

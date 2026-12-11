@@ -29,30 +29,33 @@
 
 .perfilImage{
     position: absolute;
-    top: 150px;
-    left: 10px;
-    width: 80px;
-    height: 80px;
-    background-color: blue;
+    top: 140px;
+    left: 15px;
+    width: 100px;
+    height: 100px;
+    background-color: grey;
     border: 3px solid white;
     border-radius: 100%;
 }
 
 .name{
-    padding: 0px 10px;
+    padding: 0px 20px;
+    margin-top: 20px;
 }
 
 .status{
     display: flex;
     gap: 10px;
+    margin-top: 5px;
 }
 
 .follow{
     display: flex;
     justify-content: flex-end;
-    padding: 10px;
     align-items: center;
     gap: 5px;
+    margin-top: 10px;
+    padding: 0px 20px;
 }
 
 .maisOpcoes{
@@ -67,41 +70,54 @@
 
 .followButton{
     display: flex;
-    background-color: blue;
+    background-color: black;
     color: white;
-    padding: 5px 15px;
+    padding: 7px 20px;
     border-radius: 30px;
     gap: 2px;
+    align-items: center;
+}
+
+.editButton{
+    display: flex;
+    background-color: black;
+    color: white;
+    padding: 7px 20px;
+    border-radius: 30px;
+    gap: 5px;
     align-items: center;
 }
 
 .nav{
     display: flex;
     justify-content: space-between;
+    padding: 0px 10px;
 }
 
 .navLink{
     all: unset;
     cursor: pointer;
-    padding: 5px 0px;
+    padding: 10px;
+    color:#737373;
 }
 
 .ativo{
     all: unset;
     cursor: pointer;
-    padding: 5px 0px;
-    border-bottom: 4px solid blue;
+    padding: 10px;
+    border-bottom: 4px solid black;
+    font-weight: bold;
 }
 
 .navItem{
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 0px 15px;
 }
 
 .bio{
-    padding: 10px;
+    margin-top: 7px;
+    padding: 0px 20px;
 }
 
 .numPost{
@@ -128,5 +144,6 @@
 }
 
 .cards{
-    padding: 3px 10px;
+    margin-top: 15px;
+    padding: 0px 20px;
 }

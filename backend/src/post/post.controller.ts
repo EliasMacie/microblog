@@ -19,8 +19,18 @@ export class PostController {
         return this.postService.likePost(params.post_id, params.perfil_id);
     }
 
+    @Put('repost/:post_id/:perfil_id')
+    async repostPost(@Param() params:any){
+        return this.postService.repostPost(params.post_id, params.perfil_id);
+    }
+    //feed de recomendação para usuarios autenticados
     @Get('rec_auth/:perfil_id')
     async findAll(@Param() params:any) {
         return this.postService.findAll(params.perfil_id)
+    }
+
+    @Get('detalhes/:post_id')
+    async findOne(@Param() params:any) {
+        return this.postService.findOne(params.post_id)
     }
 }
